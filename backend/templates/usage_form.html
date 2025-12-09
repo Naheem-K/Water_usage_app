@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Water Usage</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Add Daily Water Usage</h2>
+
+<form action="/usage/add" method="post" >
+
+    <label>Date:</label>
+    <input type="date" name="date" required>
+    
+
+    <label>Tap Water (liters):</label>
+    <input type="number" name="tap_liters" step="0.1" required>
+
+    <label>Shower (liters):</label>
+    <input type="number" name="shower_liters" step="0.1" required>
+
+    <label>Kitchen (liters):</label>
+    <input type="number" name="kitchen_liters" step="0.1" required>
+
+    <label>Washing Machine (liters):</label>
+    <input type="number" name="washing_machine_liters" step="0.1" required>
+
+    <button type="submit" class="btn">Submit Usage</button>
+
+</form>
+
+</body>
+</html>

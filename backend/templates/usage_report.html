@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Usage Report</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Monthly Water Usage Report</h2>
+
+<canvas id="usageChart" width="400" height="200"></canvas>
+
+<script>
+    const labels = {{ labels|tojson }};
+    const values = {{ values|tojson }};
+
+    const ctx = document.getElementById('usageChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Water Usage (Liters)',
+                data: values,
+                backgroundColor: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
